@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS category (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS product (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255),
+    category_id BIGINT,
+    CONSTRAINT fk_category FOREIGN KEY (category_id) REFERENCES category(id)
+);
